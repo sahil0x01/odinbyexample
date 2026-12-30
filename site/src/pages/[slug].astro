@@ -1,0 +1,91 @@
+---
+import type { GetStaticPaths } from "astro";
+import Base from "../layouts/Base.astro";
+import Code from "../components/Code.astro";
+import Output from "../components/Output.astro";
+import Gotcha from "../components/Gotcha.astro";
+import CrossLinks from "../components/CrossLinks.astro";
+import PrevNext from "../components/PrevNext.astro";
+import { chapterOf, getExamples, getNeighbours, getOdinVersion } from "../lib/examples";
+import { markdownToHtml, paragraphs } from "../lib/markdown";
+
+export const getStaticPaths = (() => {
+	return getExamples().map((example) => ({
+		params: { slug: example.slug },
+		props: { example },
+	}));
+}) satisfies GetStaticPaths;
+
+const { example } = Astro.props;
+const chapter = chapterOf(example.chapter);
+const { prev, next } = getNeighbours(example.slug);
+const odin = getOdinVersion();
+
+const plainLead = paragraphs(example.lead)
+	.join(" ")
+	.replace(/`([^`]+)`/g, "$1")
+	.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+	.replace(/\*\*([^*]+)\*\*/g, "$1")
+	.replace(/\*([^*]+)\*/g, "$1");
+const description = plainLead.length > 155 ? plainLead.slice(0, 152).replace(/\s+\S*$/, "") + "..." : plainLead;
+
+const article = {
+	"@context": "https://schema.org",
+	"@type": "TechArticle",
+	headline: `${example.title} - Odin by Example`,
+	description,
+	url: `https://odinbyexample.com/${example.slug}/`,
+	author: { "@type": "Person", name: "mrsheerluck", url: "https://github.com/MrSheerluck" },
+	publisher: { "@type": "Organization", name: "Odin by Example" },
+	inLanguage: "en",
+	proficiencyLevel: "Beginner",
+};
+---
+
+<Base
+	title={`${example.title} - Odin by Example`}
+	description={description}
+	canonicalPath={`/${example.slug}/`}
+	showToc
+	currentSlug={example.slug}
+	ogType="article"
+>
+	<script slot="head" type="application/ld+json" set:html={JSON.stringify(article)} />
+
+	<article class="example">
+		<p class="breadcrumb">
+			<a href="/">Home</a>
+			<span class="sep">/</span>
+			<span>{chapter?.title ?? example.chapter}</span>
+			<span class="sep">/</span>
+			<span>{example.title}</span>
+		</p>
+
+		<h1>{example.title}</h1>
+
+		<div class="lead" set:html={markdownToHtml(example.lead)} />
+
+		<p class="runline">
+			<span class="prompt">$</span>
+			<code>{example.run}</code>
+			{odin && <span class="badge">Odin {odin}</span>}
+		</p>
+
+		<Code code={example.code} slug={example.slug} />
+
+		<Output
+			output={example.output}
+			run={example.run}
+			nondeterministic={example.nondeterministic}
+			display={example.display}
+		/>
+
+		<div class="explanation" set:html={markdownToHtml(example.explanation)} />
+
+		{example.gotcha && <Gotcha text={example.gotcha} />}
+
+		<CrossLinks glossary={example.glossary} related={example.related} />
+
+		<PrevNext prev={prev} next={next} current={example} odin={odin} />
+	</article>
+</Base>

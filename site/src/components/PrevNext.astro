@@ -1,0 +1,43 @@
+---
+import { githubSourceUrl, type Example } from "../lib/examples";
+
+interface Props {
+	prev?: Example;
+	next?: Example;
+	current: Example;
+	odin: string;
+}
+const { prev, next, current, odin } = Astro.props;
+---
+
+<nav class="pager" aria-label="Previous and next example">
+	{
+		prev ? (
+			<a class="pager-link pager-prev" href={`/${prev.slug}/`} rel="prev">
+				<span class="pager-dir" aria-hidden="true">‹</span>
+				<span class="pager-text">
+					<span class="pager-label">Previous</span>
+					<span class="pager-title">{prev.title}</span>
+				</span>
+			</a>
+		) : (
+			<span />
+		)
+	}
+	{
+		next && (
+			<a class="pager-link pager-next" href={`/${next.slug}/`} rel="next">
+				<span class="pager-text">
+					<span class="pager-label">Next</span>
+					<span class="pager-title">{next.title}</span>
+				</span>
+				<span class="pager-dir" aria-hidden="true">›</span>
+			</a>
+		)
+	}
+</nav>
+
+<div class="pagemeta">
+	{odin && <span class="badge">Odin {odin}</span>}
+	<a href={githubSourceUrl(current)}>View source on GitHub</a>
+</div>

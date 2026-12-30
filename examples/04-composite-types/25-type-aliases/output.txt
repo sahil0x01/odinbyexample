@@ -1,0 +1,6 @@
+alias mixes with base: 102.5 | size: 8
+passed to f64 proc: 200
+point: Point{x = 1, y = 2} | vec: Point{x = 1, y = 20} | same type: true
+made: Point{x = 3, y = 4}
+table: 1 | type: true
+callback: 42

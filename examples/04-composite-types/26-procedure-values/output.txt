@@ -1,0 +1,8 @@
+f(2, 3) = 5
+after reassign: 3
+op 0 -> 10
+op 1 -> 9
+op 2 -> 12
+sum: 10 | sub: 0
+hello, Ada | hi, Ada
+zero value is nil: true | f is sub: true | f == add: false

@@ -1,0 +1,31 @@
+---
+interface Props {
+	output: string;
+	run: string;
+	nondeterministic?: boolean;
+	display?: boolean;
+}
+const { output, run, nondeterministic = false, display = false } = Astro.props;
+---
+
+<div class="block" data-output-block>
+	<div class="block-head">
+		<span class="name">Output</span>
+	</div>
+	<pre class:list={["output", output.length === 0 && "empty"]}>{output}</pre>
+</div>
+{
+	display ? (
+		<p class="output-note">
+			Captured on a machine with a display: this example opens a window for a few frames.
+		</p>
+	) : nondeterministic ? (
+		<p class="output-note">
+			This output is regenerated on every build: timings, addresses and scheduling vary between runs.
+		</p>
+	) : (
+		<p class="output-note">
+			Exact stdout of <code>{run}</code>, checked by <code>scripts/verify.sh</code> on every change.
+		</p>
+	)
+}

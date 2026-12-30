@@ -1,0 +1,6 @@
+7 odin
+largest: 9.25 8
+result is f32: true
+numbers: [1, 2] | words: ["a"]
+doubled: [2, 4, 6] | len: 3
+first f64: 3.5 | typeid is f64: true

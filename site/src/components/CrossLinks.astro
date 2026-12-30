@@ -1,0 +1,30 @@
+---
+import { getExample } from "../lib/examples";
+
+interface Props {
+	glossary?: string[];
+	related: string[];
+}
+const { related } = Astro.props;
+const relatedExamples = related
+	.map((slug) => getExample(slug))
+	.filter((e): e is NonNullable<typeof e> => Boolean(e));
+---
+
+{
+	relatedExamples.length > 0 && (
+		<div class="crosslinks">
+			<div class="row">
+				<span class="label">Related</span>
+				<span class="links">
+					{relatedExamples.map((e, i) => (
+						<span class="item">
+							<a href={`/${e.slug}/`}>{e.title}</a>
+							{i < relatedExamples.length - 1 ? "," : ""}
+						</span>
+					))}
+				</span>
+			</div>
+		</div>
+	)
+}

@@ -1,0 +1,14 @@
+clause: 0
+clause: 1
+clause: 2
+..< : 0
+..< : 1
+..< : 2
+..= : 1
+..= : 2
+..= : 3
+first power of 3 >= 100: 243
+total: 10
+odd: 1
+odd: 3
+odd: 5

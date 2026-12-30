@@ -1,0 +1,258 @@
+# odinbyexample.com — Site and Content Structure
+
+> A hands-on introduction to Odin through annotated, runnable example programs. Reference, not a blog: each page is one complete program, its real output, a short explanation, and the one thing that bites people. Static site, file-driven, pinned to one Odin release.
+
+---
+
+## 1. Site map
+
+| Path | Page | Contents |
+| :- | :- | :- |
+| `/` | Home | One-paragraph pitch, "how to run an example" box, then the full table of contents: every chapter with its examples as links. This is also the landing page for search. |
+| `/<slug>/` | Example | One example per page (58 pages). Root-level slugs: short, canonical, and the same scheme the current site uses. |
+| `/about/` | About | What the site is, which Odin version it tracks, how to report a problem, license. |
+| `/llms.txt`, `/llms-full.txt` | Machine-readable corpus | Plain-text export of every example (title, code, output, gotcha) for AI crawlers; the same pattern sahil.fyi already uses. |
+| `/sitemap.xml`, `/robots.txt` | Crawler files | Standard. |
+| `/404/` | Not found | Table of contents plus search hint. |
+
+Not in v1: search (55 titles fit one page), chapter landing pages (anchors on the home page do the job), comments, user accounts.
+
+### Navigation on every page
+
+- **Left column (desktop):** the full table of contents, grouped by chapter, with the current example highlighted. Sticky.
+- **Main column:** the example itself.
+- **Footer of each example:** Previous · Next, the chapter name, the Odin version badge, and a "source" link to the raw `.odin` file on GitHub.
+- **Header:** wordmark "Odin by Example", a link to the Odin docs overview, dark/light toggle.
+
+Below 900 px the table of contents collapses into a menu button; the example itself is single column.
+
+---
+
+## 2. Example page anatomy
+
+Every example page has exactly these parts, in this order.
+
+1. **Breadcrumb** — `Home › Chapter › Title`.
+2. **Title** — the concept, as a noun phrase: "Defer", "Fixed arenas", "`#soa` arrays". Not sentences.
+3. **Lead** — two to four sentences: what this program shows and why you care. Written for someone who can program but has not used this in Odin.
+4. **Run line** — the exact command: `$ odin run fixed-arena.odin -file`. When `odin build` or a flag matters, show that too.
+5. **Code** — the complete program, syntax highlighted, with a copy button and a download link. No fragments, no "…" elisions, no omitted imports.
+6. **Output** — the program's exact stdout from a real run, in a read-only block. If output order varies (threads), say so above the block.
+7. **Explanation** — one to three short paragraphs *after* the code. Refer to code by the names of things (`the `defer` in `main``), never by line number. This is where the practical-intermediate depth lives: the mechanism, the trade-off, and when to reach for it.
+8. **Gotcha** — a single highlighted line. Mandatory. One sentence naming the thing that surprises people about this feature in the current release.
+9. **Cross-links** — "Glossary on sahil.fyi" (one or two terms) and "Related examples" (two or three).
+10. **Previous · Next.**
+
+Page `<title>`: `Title - Odin by Example`. Meta description: the lead. Structured data: `TechArticle` per example, `ItemList` on the home page.
+
+---
+
+## 3. Example content unit
+
+Each example is a folder in the repo with two files. The site builds from these; nothing is typed into a CMS, so the published output cannot drift from the compiler.
+
+```
+examples/
+  05-memory-and-context/
+    03-fixed-arena/
+      fixed-arena.odin     the program, exactly what the page shows
+      fixed-arena.md       the prose, with front matter
+      output.txt           generated: stdout of `odin run fixed-arena.odin -file`
+```
+
+Front matter on the `.md`:
+
+```yaml
+title: Fixed arenas
+slug: fixed-arena
+chapter: memory-and-context
+order: 3
+run: odin run fixed-arena.odin -file
+gotcha: "mem.Arena panics with 'Allocation on uninitialized Arena allocator' unless you call mem.arena_init with a buffer first."
+glossary:
+  - arena
+  - context
+related:
+  - dynamic-arena
+  - the-context
+odin: dev-2026-12a
+```
+
+The body of the `.md` is the lead, then the explanation paragraphs; the code and output blocks are inserted by the build at fixed positions so authors cannot paste stale output.
+
+---
+
+## 4. Writing rules
+
+These are the editorial plan's rules applied to a reference site.
+
+- **One concept per example.** If the explanation needs "and also", that is a second example.
+- **A complete program.** Single file, `package main`, all imports shown. Ideally under 40 lines; 60 is the hard cap.
+- **Practical-intermediate depth.** Show the mechanism and the trade-off, not vocabulary. "What is a variable" is out; "why an untyped literal becomes f64 and how to stop it" is in.
+- **Deterministic output.** Seed the RNG. Never print addresses, timings, or map iteration order; when order genuinely varies, mark it. Output is regenerated by a script, never typed by hand.
+- **Compiles with `-vet`.** Every example builds with `odin build <file> -file -vet` against the pinned release. A release bump re-runs the script over all examples before the badge changes.
+- **The gotcha is mandatory.** If nothing bites, the example is probably too shallow.
+- **Cross-link both ways.** Every example names its glossary term on sahil.fyi; the glossary entry links back to the example.
+- **Code names, not line numbers,** in prose.
+
+---
+
+## 5. Chapters and examples
+
+Nine chapters, 55 examples. Order within a chapter is dependency order: each example uses only what earlier examples introduced.
+
+### Chapter 1 — Getting started (6)
+| # | Slug | Title | Teaches |
+| :- | :- | :- | :- |
+| 1 | `hello-world` | Hello world | `package main`, `core:fmt`, `odin run -file`, `odin build -out:` |
+| 2 | `values` | Values | untyped numeric constants and the f64 default; ints, floats, casts, `size_of` |
+| 3 | `variables` | Variables | `:=` vs `=`, zero values, shadowing in a block |
+| 4 | `constants` | Constants | `::`, typed vs untyped constants, constants of compound types |
+| 5 | `procedures` | Procedures | named results, bare `return`, `#caller_location`, `do` |
+| 6 | `multiple-return-values` | Multiple return values | `(T, bool)`, bare `return` of named results, destructuring in `if` |
+
+### Chapter 2 — Control flow (5)
+| # | Slug | Title | Teaches |
+| :- | :- | :- | :- |
+| 7 | `if-else` | If else | `if x := f(); cond` initializers, `else if` |
+| 8 | `switch` | Switch | `switch`, `switch in`, `fallthrough`, `when` as compile-time switch |
+| 9 | `for` | For | `for cond`, `for ;;`, range forms `..<` and `..=`, `for _ in` |
+| 10 | `range-iteration` | Range iteration | `for v, i in`, `for &v in` (mutation), iterating `#soa` arrays |
+| 11 | `defer` | Defer | reverse order at scope exit, `defer delete(x)`, defers inside loops |
+
+### Chapter 3 — Basic types (8)
+| # | Slug | Title | Teaches |
+| :- | :- | :- | :- |
+| 12 | `integers-and-floats` | Integers and floats | widths, wrapping, `min`/`max`/`clamp`, conversion rules, f32 vs f64 |
+| 13 | `booleans` | Booleans | `bool` vs `b8`–`b64`, short-circuit evaluation |
+| 14 | `strings-and-runes` | Strings and runes | UTF-8 byte strings, `rune`, iterating runes, `core:strings` basics |
+| 15 | `arrays` | Arrays | fixed arrays, element-wise arithmetic, `len`, `size_of`, passing by value |
+| 16 | `slices` | Slices | slicing, `make([]T, n)`, `len`/`cap`, `raw_data`, bounds checks |
+| 17 | `dynamic-arrays` | Dynamic arrays | `make([dynamic]T)`, `append`, `cap` growth, `delete`, `#+feature dynamic-literals` |
+| 18 | `maps` | Maps | `make(map)`, lookup with `or_else`, `in`, `delete_key`, missing map literals by default |
+| 19 | `enumerations` | Enumerations | `enum`, zero value, `.{}` inference, iterating with `range` |
+
+### Chapter 4 — Composite types (8)
+| # | Slug | Title | Teaches |
+| :- | :- | :- | :- |
+| 20 | `structs` | Structs | named-field literals, positional literals, `#packed`, `#no_nil` |
+| 21 | `unions` | Unions | `union`, variant test `.(T)`, `.?`, `#shared_nil`, `#no_nil` |
+| 22 | `pointers` | Pointers | `^T`, `new`, `&`, `^T->field` vs `^T.field`, multi-pointers `[^]T` |
+| 23 | `bit-fields-and-bit-sets` | Bit fields and bit sets | `bit_field`, `bit_set`, set operators, iterating a set |
+| 24 | `distinct-types` | Distinct types | `distinct`, attaching procedures, explicit conversions |
+| 25 | `type-aliases` | Type aliases | `T :: U` vs `distinct`; when each is right |
+| 26 | `procedure-values` | Procedures as values | `#type proc`, calling through a value, no closures over locals |
+| 27 | `parametric-polymorphism` | Parametric polymorphism | `$T`, `typeid`, `where` constraints, `$N` in types |
+
+### Chapter 5 — Memory and context (7)
+| # | Slug | Title | Teaches |
+| :- | :- | :- | :- |
+| 28 | `the-context` | The context | `context.allocator`, `context.temp_allocator`, swapping allocators for a scope |
+| 29 | `fixed-arena` | Fixed arenas | `mem.Arena` over a stack buffer, `mem.arena_init`, `free_all` rewinds |
+| 30 | `dynamic-arena` | Dynamic arenas | `mem.Dynamic_Arena`, block growth from the heap, `dynamic_arena_destroy` |
+| 31 | `tracking-allocator` | Tracking allocator | counts, live bytes, peak, bad-free callback |
+| 32 | `custom-allocator` | Custom allocators | implementing a `mem.Allocator` procedure (`runtime.Allocator_Proc`) |
+| 33 | `soa-arrays` | `#soa arrays` | `#soa[dynamic]T` vs `#soa[]T`, `append_soa`, `for v, i in`, `delete_soa` |
+| 34 | `simd-vectors` | `#simd vectors` | `core:simd`: `extract`, `to_array`, `reduce_*`, `lanes_lt`, `select`, lane count by target |
+
+### Chapter 6 — Errors and handling (4)
+| # | Slug | Title | Teaches |
+| :- | :- | :- | :- |
+| 35 | `or-return` | or_return | unwinding on the trailing `ok` or error, requirements on named results |
+| 36 | `or-else` | or_else and Maybe | defaults for optional-ok expressions, `Maybe(T)`, `.?` |
+| 37 | `assertions-and-panics` | Assertions and panics | `assert`, `assert_cond`, `unreachable`, `panic`, `#no_instrumentation` |
+| 38 | `optional-allocator-errors` | Optional allocator errors | `#optional_allocator_error`, `#require_results`, `or_return` with `Allocator_Error` |
+
+### Chapter 7 — Packages and tooling (6)
+| # | Slug | Title | Teaches |
+| :- | :- | :- | :- |
+| 39 | `packages-and-imports` | Packages and imports | `package`, `import`, named imports, `@import` in one file |
+| 40 | `formatting` | Formatting | `core:fmt` verbs (`%v`, `%d`, `%s`, `%q`, `%x`, `%h`), `tprintf` |
+| 41 | `arguments-and-parsing` | Arguments and parsing | `os.args`, `core:strconv`, `core:flags` |
+| 42 | `files-and-paths` | Files and paths | `core:os` read/write with explicit allocators, `core:path/filepath`, `filepath.abs` |
+| 43 | `containers` | Containers | `core:container`: list, ring, hash map, priority queue, pool |
+| 44 | `testing` | Testing | `@(test)`, `odin test`, `core:testing`, `track` |
+
+### Chapter 8 — Concurrency (5)
+| # | Slug | Title | Teaches |
+| :- | :- | :- | :- |
+| 45 | `threads` | Threads | `thread.create_and_start_with_data`, `join`, thread procs take `rawptr` |
+| 46 | `wait-groups` | Wait groups | `sync.Wait_Group` add/done/wait for fan-out work |
+| 47 | `mutexes-and-atomics` | Mutexes and atomics | `sync.Mutex`, `sync.atomic` load/store/cas |
+| 48 | `channels` | Channels | `core:sync/chan`: send, receive, select, closing |
+| 49 | `per-thread-context` | Per-thread context | each thread has its own `context`; seeding a worker's RNG; passing allocators down |
+
+### Chapter 9 — Bits, bindings, and images (6)
+| # | Slug | Title | Teaches |
+| :- | :- | :- | :- |
+| 50 | `bit-manipulation` | Bit manipulation | `core:bits` rotates/counting, masks, `core:endian`, `transmute` |
+| 51 | `memory-operations` | Memory operations | `core:mem` copy, zero, `slice_ptr`, `mem_new` vs `new` |
+| 52 | `foreign-imports` | Foreign imports | `foreign import` libc, `foreign` declarations, linking flags |
+| 53 | `vendor-libraries` | Vendor libraries | a window and a loop with `vendor:raylib`; how vendor packages are found |
+| 54 | `writing-images` | Writing images | `core:image` `pixels_to_image`, `png.save`, RGBA buffers |
+| 55 | `benchmarking` | Benchmarking | `core:time` timers, `-o:speed` vs default, the cost of bounds checks, fair measurement |
+
+### Launch scope
+
+- **v1 (launch):** Chapters 1–6, 38 examples. That is a complete introduction through error handling.
+- **v1.1:** Chapters 7–9, 17 examples, roughly one chapter per week after launch.
+- Rewrites and additions after that are driven by the gotcha notes on sahil.fyi: every "found the hard way" note earns an example or a gotcha line here.
+
+---
+
+## 6. Source and build structure
+
+```
+odinbyexample/
+  examples/                 one folder per example (section 3)
+  scripts/
+    verify.sh               for each example: `odin build -file -vet`, `odin run`, write output.txt; fail on drift
+  site/                     Astro static site (output: "static")
+    src/pages/index.astro   table of contents
+    src/pages/[slug].astro  example page
+    src/pages/about.astro
+    src/pages/llms-full.txt.ts
+    src/layouts/, src/components/Example.astro, Code.astro, Output.astro, Gotcha.astro, Toc.astro
+  odin-version.txt          the pinned release the badge shows
+```
+
+- Static build, no server, no CMS. The content is files because the output must be the compiler's.
+- `verify.sh` is the only way `output.txt` is written, and it is run in CI on every change and on every Odin release.
+- Styling stays in the sahil.fyi family: Inter for prose, JetBrains Mono for code and labels, neutral palette, hairline rules, dark mode via the same token approach described in the project's `AGENTS.md`.
+
+---
+
+## 7. Page template
+
+```markdown
+---
+title: Fixed arenas
+slug: fixed-arena
+chapter: memory-and-context
+order: 3
+run: odin run fixed-arena.odin -file
+gotcha: "mem.Arena panics with 'Allocation on uninitialized Arena allocator' unless you call mem.arena_init with a buffer first."
+glossary: [arena, context]
+related: [dynamic-arena, the-context]
+odin: dev-2026-12a
+---
+
+A fixed arena wraps memory you already own, such as a stack buffer. Nothing is
+freed one item at a time; `free_all` rewinds the buffer to its start. This is
+the shape you want for a frame's, a request's, or a parse's temporary data.
+
+<!-- code: fixed-arena.odin -->
+<!-- output: output.txt -->
+
+`mem.arena_init` hands the arena a `[]byte`. Every `make`, `append`, and `new`
+that runs while `context.allocator` is the arena allocator carves the next
+bytes out of that buffer. `arena.offset` is how much has been used; `peak_used`
+is the high-water mark.
+
+`free_all` does not call the heap. It sets `offset` to zero. Pointers into the
+buffer are still valid memory, which is why the dynamic array printed after
+`free_all` still reports a length: its header lives in the arena too. Treat
+everything the arena handed out as gone after `free_all`.
+```
+
+The build inserts the code and output blocks at the markers, appends the gotcha box, the cross-links, and the previous and next links.

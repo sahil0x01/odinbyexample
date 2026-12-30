@@ -1,0 +1,4 @@
+sum: 499999500000
+10 passes: 44.529ms | per pass: 4.4529ms
+nanoseconds per element: 4
+milliseconds: 44.528999999999996 | positive: true

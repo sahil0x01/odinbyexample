@@ -1,0 +1,11 @@
+42 | odin | true
+int 255  hex ff  octal 377  binary 11111111
+char A  quote "line\nbreak"  string plain
+float 3.142  two decimals 3.14  general 3.14159
+|    42|42    |000042|
+Person{name = "Ada", age = 36}
+Person
+f64
+enum name Right, value 1
+tprintf: Ada is 36
+built with aprintf: 9

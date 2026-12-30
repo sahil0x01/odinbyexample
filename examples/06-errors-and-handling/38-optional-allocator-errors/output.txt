@@ -1,0 +1,4 @@
+[7, 7, 7] | the error was dropped
+[7, 7, 7] | error: None
+both: [1, 1, 1, 2, 2, 2] | error: None
+buffer: [9, 9]

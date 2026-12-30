@@ -1,0 +1,95 @@
+---
+import Base from "../layouts/Base.astro";
+import { CHAPTERS, getOdinVersion, getExamples, firstExample } from "../lib/examples";
+
+const examples = getExamples();
+const odin = getOdinVersion();
+const first = firstExample();
+const chapters = CHAPTERS.map((c) => ({
+	...c,
+	examples: examples.filter((e) => e.chapter === c.slug),
+})).filter((c) => c.examples.length > 0);
+
+const numbered = new Map(examples.map((e, i) => [e.slug, i + 1]));
+
+const itemList = {
+	"@context": "https://schema.org",
+	"@type": "ItemList",
+	name: "Odin by Example — all examples",
+	numberOfItems: examples.length,
+	itemListElement: examples.map((e, i) => ({
+		"@type": "ListItem",
+		position: i + 1,
+		name: e.title,
+		url: `https://odinbyexample.com/${e.slug}/`,
+	})),
+};
+const website = {
+	"@context": "https://schema.org",
+	"@type": "WebSite",
+	name: "Odin by Example",
+	alternateName: "odinbyexample.com",
+	url: "https://odinbyexample.com/",
+	description:
+		"A hands-on introduction to the Odin programming language through annotated, runnable example programs.",
+};
+---
+
+<Base title="Odin by Example" canonicalPath="/">
+	<script slot="head" type="application/ld+json" set:html={JSON.stringify(itemList)} />
+	<script slot="head" type="application/ld+json" set:html={JSON.stringify(website)} />
+
+	<section class="hero">
+		<h1>Odin by Example</h1>
+		<p class="lede">
+			<a href="https://odin-lang.org">Odin</a> is a general-purpose programming language built for high
+			performance, modern systems and data-oriented programming.
+		</p>
+		<p class="lede">
+			<em>Odin by Example</em> is a hands-on introduction to it: {examples.length} short programs, each
+			complete, each with its real output, a short explanation, and the one thing that bites people.
+			Check out the <a href={`/${first?.slug ?? "hello-world"}/`}>first example</a> or pick a chapter below.
+		</p>
+
+		<div class="runbox">
+			<h2>How to run an example</h2>
+			<pre><span class="prompt">$</span> odin run hello-world.odin -file
+Hellope!</pre>
+			<p class="hint">
+				Every example is a single <code>package main</code> file. Save it, run it with the Odin compiler
+				(pinned here to <code>{odin}</code>, the release the outputs were captured with), and it prints what the
+				page shows. <code>scripts/verify.sh</code> builds each one with <code>-vet</code> and compares the
+				output so the pages cannot drift from the compiler.
+			</p>
+		</div>
+	</section>
+
+	<div class="home-toc">
+		{
+			chapters.map((c) => (
+				<section class="home-chapter" id={c.slug}>
+					<h2>
+						<span class="num">{String(c.number).padStart(2, "0")}</span>
+						{c.title}
+					</h2>
+					<p>{c.blurb}</p>
+					<ul class="home-list">
+						{c.examples.map((e) => (
+							<li>
+								<a href={`/${e.slug}/`}>
+									<span class="idx">{String(numbered.get(e.slug) ?? "").padStart(2, "0")}</span>
+									<span class="title">{e.title}</span>
+								</a>
+							</li>
+						))}
+					</ul>
+				</section>
+			))
+		}
+	</div>
+
+	<p class="eyebrow" style="margin-top: 34px">
+		<a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> ·
+		<a href="/about/">about</a> · <a href="https://github.com/MrSheerluck/odinbyexample">source on GitHub</a>
+	</p>
+</Base>

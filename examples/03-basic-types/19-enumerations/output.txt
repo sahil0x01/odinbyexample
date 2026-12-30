@@ -1,0 +1,10 @@
+status: Active underlying value: 1 size: 1
+unset is Pending: true
+compare: true switch:
+  active or closed: Active
+next after Active: Closed
+member 0 = Pending has value 0
+member 1 = Active has value 1
+member 2 = Closed has value 2
+High is High | 5 is %!(BAD ENUM VALUE=5)
+label: done all: [.Pending = "waiting", .Active = "running", .Closed = "done"]

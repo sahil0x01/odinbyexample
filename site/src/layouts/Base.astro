@@ -1,0 +1,157 @@
+---
+import { Font } from "astro:assets";
+import Toc from "../components/Toc.astro";
+import { getOdinVersion } from "../lib/examples";
+import "../styles/global.css";
+
+interface Props {
+	title: string;
+	description?: string;
+	canonicalPath: string;
+	showToc?: boolean;
+	currentSlug?: string;
+	ogType?: string;
+}
+const {
+	title,
+	description = "Odin by Example is a hands-on introduction to the Odin programming language using annotated, runnable programs.",
+	canonicalPath,
+	showToc = false,
+	currentSlug,
+	ogType = "website",
+} = Astro.props;
+
+const site = "https://odinbyexample.com";
+const canonical = new URL(canonicalPath, site).href;
+const odin = getOdinVersion();
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta property="og:type" content={ogType} />
+		<meta property="og:site_name" content="Odin by Example" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta name="twitter:card" content="summary" />
+		<meta name="generator" content={Astro.generator} />
+		<Font cssVariable="--font-inter" preload />
+		<Font cssVariable="--font-jetbrains" />
+		<slot name="head" />
+		<script is:inline>
+			(function () {
+				try {
+					var t = localStorage.getItem("obe-theme");
+					if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+				} catch (e) {}
+			})();
+		</script>
+	</head>
+	<body>
+		<header class="site-header">
+			<div class="frame">
+				<a class="wordmark" href="/">Odin by Example</a>
+				<nav class="site-nav" aria-label="Site">
+					<a href="https://odin-lang.org/docs/overview/">Odin docs</a>
+					<a href="/about/">About</a>
+					<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle colour theme">Theme</button>
+				</nav>
+			</div>
+		</header>
+
+		{
+			showToc ? (
+				<div class="layout">
+					<aside class="toc-rail">
+						<button class="toc-toggle" id="toc-toggle" type="button" aria-controls="toc" aria-expanded="false">
+							Contents
+						</button>
+						<Toc current={currentSlug} />
+					</aside>
+					<main class="main">
+						<slot />
+					</main>
+				</div>
+			) : (
+				<div class="layout layout--single">
+					<main class="main">
+						<slot />
+					</main>
+				</div>
+			)
+		}
+
+		<footer class="site-footer">
+			<div class="frame">
+				<span>by <a href="https://github.com/MrSheerluck">mrsheerluck</a></span>
+				<a href="https://github.com/MrSheerluck/odinbyexample">source</a>
+				<a href="/llms.txt">llms.txt</a>
+				<span class="spacer"></span>
+				{odin && <span>Odin {odin}</span>}
+				<span>MIT licensed</span>
+			</div>
+		</footer>
+
+		<script is:inline>
+			(function () {
+				var root = document.documentElement;
+				var btn = document.getElementById("theme-toggle");
+				function isDark() {
+					var t = root.dataset.theme;
+					if (t === "dark") return true;
+					if (t === "light") return false;
+					return window.matchMedia("(prefers-color-scheme: dark)").matches;
+				}
+				function label() {
+					if (btn) btn.textContent = isDark() ? "Light" : "Dark";
+				}
+				label();
+				if (btn) {
+					btn.addEventListener("click", function () {
+						var next = isDark() ? "light" : "dark";
+						root.dataset.theme = next;
+						try {
+							localStorage.setItem("obe-theme", next);
+						} catch (e) {}
+						label();
+					});
+				}
+
+				var tocToggle = document.getElementById("toc-toggle");
+				var toc = document.getElementById("toc");
+				if (tocToggle && toc) {
+					var set = function (open) {
+						toc.dataset.collapsed = open ? "false" : "true";
+						tocToggle.setAttribute("aria-expanded", open ? "true" : "false");
+					};
+					if (window.matchMedia("(max-width: 900px)").matches) set(false);
+					tocToggle.addEventListener("click", function () {
+						set(toc.dataset.collapsed === "true");
+					});
+				}
+
+				document.querySelectorAll("[data-copy]").forEach(function (b) {
+					b.addEventListener("click", function () {
+						var block = b.closest(".block");
+						var pre = block && block.querySelector("pre.code");
+						if (!pre || !navigator.clipboard) return;
+						navigator.clipboard.writeText(pre.innerText).then(function () {
+							var old = b.textContent;
+							b.textContent = "Copied";
+							setTimeout(function () {
+								b.textContent = old;
+							}, 1600);
+						});
+					});
+				});
+			})();
+		</script>
+	</body>
+</html>

@@ -1,0 +1,5 @@
+f32 circumference: 12.566371
+f64 circumference: 12.566371
+tax: 10.000000149011612
+first day: mon count: 5
+hello world

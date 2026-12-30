@@ -1,0 +1,8 @@
+Flags{read = true, write = true, exec = false, level = 2, reserved = 0} | read: true level: 2 | size: 1
+p: bit_set[Permission]{Read, Execute} | q: bit_set[Permission]{Write} | count: 2
+p | q: bit_set[Permission]{Read, Write, Execute} | p & q: bit_set[Permission]{} | p &~ q: bit_set[Permission]{Read, Execute}
+write in p: false
+after adding Write and removing Read: bit_set[Permission]{Write, Execute}
+  has: Write
+  has: Execute
+empty: bit_set[Permission]{} count: 0 equals {}: true

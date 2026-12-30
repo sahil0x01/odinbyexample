@@ -1,0 +1,7 @@
+flags 00101100 | bit 2 set: true | bit 0 set: false
+after set/clear/toggle 10100101
+rotl 8: 0x34567812 | rotr 8: 0x78123456
+popcount: 13 | leading zeros: 3 | trailing zeros: 5
+wire bytes: [12, 34, 56, 78] | read back: 0x12345678
+transmute: DCBA | float bits: 3f800000
+platform byte order: Little

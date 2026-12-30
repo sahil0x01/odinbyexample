@@ -1,0 +1,19 @@
+bytes: 14 runes: 9
+byte 2 is 0xa9, and two bytes 1..3 are "é"
+  h starts at byte 0
+  é starts at byte 1
+  l starts at byte 3
+  l starts at byte 4
+  o starts at byte 5
+  , starts at byte 6
+    starts at byte 7
+  世 starts at byte 8
+  界 starts at byte 11
+é encodes as [195, 169] and back: é
+runes: [h, é]
+HÉLLO, 世界
+trimmed: padded contains: true
+split: ["a", "b", "c"]
+odin+is replaced: a/b/c true
+go 0;go 1;go 2;
+a\nraw a	tabbed

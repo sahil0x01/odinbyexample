@@ -1,0 +1,3 @@
+17 / 5 = 3 remainder 2
+square(7) = 49
+saved in main at line 29

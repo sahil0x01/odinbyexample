@@ -1,0 +1,8 @@
+ada is 36 | unknown gives zero: 0 | len: 2
+grace: 45 true
+linus before insert: 0 false
+linus in ages: true
+after delete_key, len: 2 ada present: false
+keys in order: ["grace", "linus"]
+endpoint: localhost:8080
+by letter: ["apple", "apricot"] ["banana"]

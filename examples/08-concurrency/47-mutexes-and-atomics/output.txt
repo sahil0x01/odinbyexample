@@ -1,0 +1,2 @@
+mutex total: 40000 | atomic total: 40000
+claim taken: true | number of claimers: 1

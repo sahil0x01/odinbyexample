@@ -1,0 +1,13 @@
+---
+import { inlineMarkdown } from "../lib/markdown";
+
+interface Props {
+	text: string;
+}
+const { text } = Astro.props;
+---
+
+<aside class="gotcha" aria-label="Gotcha">
+	<span class="label">Gotcha</span>
+	<p set:html={inlineMarkdown(text)} />
+</aside>

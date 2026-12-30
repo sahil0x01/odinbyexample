@@ -1,0 +1,52 @@
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # weekly, to catch a new Odin release
+    - cron: "0 6 * * 1"
+
+jobs:
+  examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the pinned Odin release
+        run: echo "ODIN_VERSION=$(cat odin-version.txt)" >> "$GITHUB_ENV"
+
+      - uses: laytan/setup-odin@v2
+        with:
+          release: ${{ env.ODIN_VERSION }}
+
+      # vendor:raylib is compiled (not run) by verify.sh, so its X11/GL/ALSA
+      # development libraries must be present.
+      - name: Install raylib build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libasound2-dev libx11-dev libxrandr-dev libxi-dev libxcursor-dev \
+            libxinerama-dev libgl1-mesa-dev libglu1-mesa-dev libwayland-dev \
+            libxkbcommon-dev
+
+      - name: Verify every example against the pinned compiler
+        run: scripts/verify.sh
+
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: site/pnpm-lock.yaml
+      - name: Build the site
+        working-directory: site
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build

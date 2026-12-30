@@ -1,0 +1,21 @@
+---
+import { highlightOdin } from "../lib/highlight";
+
+interface Props {
+	code: string;
+	slug: string;
+}
+const { code, slug } = Astro.props;
+const html = highlightOdin(code);
+---
+
+<div class="block" data-code-block>
+	<div class="block-head">
+		<span class="name">{slug}.odin</span>
+		<span class="actions">
+			<button type="button" data-copy aria-label={`Copy ${slug}.odin`}>Copy</button>
+			<a href={`/examples/${slug}`} download={`${slug}.odin`}>Download</a>
+		</span>
+	</div>
+	<pre class="code"><code set:html={html} /></pre>
+</div>

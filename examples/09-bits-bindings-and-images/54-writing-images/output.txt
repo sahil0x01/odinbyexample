@@ -1,0 +1,5 @@
+image: 8 x 8 channels: 4 | ok: true
+encode error: nil | bytes: 93 | starts with PNG magic: true
+save error: nil
+load error: nil
+loaded: 8 x 8 channels: 4 | first pixel matches: true

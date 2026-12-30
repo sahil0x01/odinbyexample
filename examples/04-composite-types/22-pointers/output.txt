@@ -1,0 +1,8 @@
+through p: 10
+n is now: 20
+uninitialised pointer is nil: true
+pt after pp.x: Point{x = 30, y = 4}
+scaled: Point{x = 60, y = 8}
+heap point: Point{x = 1, y = 2} | through pointer: 1
+pointed to: Point{x = 60, y = 8} x via double pointer: 60
+local through pointer: 5

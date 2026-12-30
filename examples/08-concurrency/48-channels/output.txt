@@ -1,0 +1,2 @@
+sum from the consumer: 15 true
+recv on drained channel: false | closed: true

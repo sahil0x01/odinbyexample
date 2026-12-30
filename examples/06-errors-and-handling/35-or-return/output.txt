@@ -1,0 +1,4 @@
+manual: 42 true | bad: 0 false
+or_return: 6 true
+or_return stops at the first failure: 1 false
+error enum: 8 Empty | none positive: 0 Empty

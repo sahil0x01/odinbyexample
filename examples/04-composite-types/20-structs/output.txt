@@ -1,0 +1,8 @@
+named: Person{name = "Ada", age = 36} | positional: Person{name = "Grace", age = 45} | zero: Person{name = "", age = 0}
+ada: Ada 37
+original: 37 copy: 99
+through pointer: 40
+Person: 24 bytes | Packed: 5 bytes
+offset of age: 16 | offset of code: 1
+packed value: 7 1000
+employee: Linus 30 maintainer | explicit: Linus

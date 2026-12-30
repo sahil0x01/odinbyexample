@@ -1,0 +1,6 @@
+true true false false true
+size_of(bool) = 1
+b8: true size 1 equals true: true
+a b8 works directly as a condition
+short-circuit results: false true true calls: 1
+compare explicitly: true true

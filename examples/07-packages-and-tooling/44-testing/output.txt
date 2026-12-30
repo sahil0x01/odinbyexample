@@ -1,0 +1,14 @@
+[INFO ] --- [2026-12-30 06:36:33] Starting test runner with 1 thread.
+[INFO ] --- [2026-12-30 06:36:33] The random seed sent to every test is: 1.
+[INFO ] --- [2026-12-30 06:36:33] Memory tracking is enabled. Tests will log their memory usage if there's an issue.
+[INFO ] --- [2026-12-30 06:36:33] < Final Mem/ Total Mem> <  Peak Mem> (#Free/Alloc) :: [package.test_name]
+[ERROR] --- [2026-12-30 06:36:33] [testing.odin:44:deliberate_failure()] classify(0) should have been positive
+
+Finished 3 tests in 685µs. 1 test failed.
+ - main.deliberate_failure 	classify(0) should have been positive
+
+To run only the failed test, use:
+	-define:ODIN_TEST_NAMES=main.deliberate_failure,
+
+If your terminal supports OSC 52, you may use -define:ODIN_TEST_CLIPBOARD to have this copied directly to your clipboard.
+

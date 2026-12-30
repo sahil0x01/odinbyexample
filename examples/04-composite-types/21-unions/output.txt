@@ -1,0 +1,6 @@
+holds: 7 | static type is Value: true
+asserted int: 8
+string: seven
+empty is nil: true | sizes: 24 16
+strict zero: 0 true
+total area: 24.57

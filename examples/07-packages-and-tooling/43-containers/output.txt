@@ -1,0 +1,6 @@
+len: 3 front: 1 back: 3
+pop front: 1 | pop back: 3 | left: 1
+pops in order: 10 20 30
+outstanding: 1 ready: 0 value: 7
+after put: outstanding 0 ready 1
+same object reused: true | value after put: 0

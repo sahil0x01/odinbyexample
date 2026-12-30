@@ -1,0 +1,8 @@
+names: ["ada", "grace", "linus"] len: 3 cap: 8
+after appends: 6 cap: 8
+popped: dennis len: 5
+after ordered_remove(0): ["grace", "linus", "ken", "brian"]
+after unordered_remove(0): ["brian", "linus", "ken"]
+[1, 2, 3]
+cleared: 0 cap: 8
+passing 0 values

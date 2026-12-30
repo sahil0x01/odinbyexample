@@ -1,0 +1,5 @@
+average: 4
+assert and ensure passed
+kind: one
+about to panic
+panic: this program stops here (line 51)

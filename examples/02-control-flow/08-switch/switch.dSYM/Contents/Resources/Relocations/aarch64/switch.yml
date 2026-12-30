@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/introvertedbot/sahil0x01/projects/odinbyexample/examples/02-control-flow/08-switch/switch'
+relocations:     []
+...

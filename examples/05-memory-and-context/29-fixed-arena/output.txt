@@ -1,0 +1,5 @@
+names: ["ada", "grace", "linus"] | p: 7
+used: 136 bytes | peak: 136
+after free_all, used: 0 | peak: 136
+reused from start: 4 | used: 32
+after delete, used still: 32

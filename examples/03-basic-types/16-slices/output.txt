@@ -1,0 +1,8 @@
+slice: [2, 3, 4] len: 3
+array after write: [1, 20, 3, 4, 5, 6]
+last element: 4 first: 20
+made: [7, 0, 0] len: 3
+shares memory with numbers: true
+copied: 2 [20, 3]
+safe index: 6
+done

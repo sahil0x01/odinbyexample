@@ -1,0 +1,12 @@
+score 0 = 70
+score 1 = 85
+score 2 = 90
+score 3 = 60
+score 4 = 95
+curved: [75, 90, 95, 65, 100]
+  o at byte 0
+  d at byte 1
+  i at byte 2
+  n at byte 3
+position 0 = Vec2{x = 1, y = 2}
+position 1 = Vec2{x = 3, y = 4}

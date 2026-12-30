@@ -1,0 +1,4 @@
+zero values: 0 true false
+assigned in block: 20
+after block: 20
+size_of(int): 8

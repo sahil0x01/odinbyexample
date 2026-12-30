@@ -1,0 +1,6 @@
+write error: nil
+read error: nil | bytes: 23 | same as written: true
+lines: 3 | first: first line
+join: var/log/app.log | base: app.log | ext: .log | dir: /var/log
+is_abs: true false
+abs succeeded: true | is absolute: true

@@ -1,0 +1,3 @@
+in-package call: 42
+aliased import: odin-by-example
+called through a procedure value: 42

@@ -1,0 +1,7 @@
+len: 5 size in bytes: 40
+first: 10 last: 50
+sparse: [0, 0, 99, 0, 0, 7]
+original untouched: 10 copy: -1
+a + b = [5, 7, 9] a * 2 = [2, 4, 6] dot: 32
+sum: 150
+slice of array: [10, 20, 30, 40, 50] range: [20, 30]

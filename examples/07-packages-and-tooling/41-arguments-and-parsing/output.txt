@@ -1,0 +1,5 @@
+program: arguments-and-parsing | extra args: 0
+int: 2048 true | hex: 16 | float: 2.5 | bool: true
+bad int: 12 false
+parse error: nil
+verbose: true | output: out.txt | level: 3 | input: main.odin

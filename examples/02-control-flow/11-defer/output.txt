@@ -1,0 +1,12 @@
+body of main
+i is now 42
+  working on 0
+  cleanup for 0
+  working on 1
+  cleanup for 1
+  working on 2
+  cleanup for 2
+file starts with "packag"
+deferred saw i = 42
+second deferred, runs first
+first deferred, runs last

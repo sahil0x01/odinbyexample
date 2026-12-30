@@ -1,0 +1,40 @@
+---
+import { CHAPTERS, getExamples } from "../lib/examples";
+
+interface Props {
+	current?: string;
+	anchors?: boolean; // link chapter headings to the home page anchors
+}
+const { current, anchors = false } = Astro.props;
+const examples = getExamples();
+const chapters = CHAPTERS.map((c) => ({
+	...c,
+	examples: examples.filter((e) => e.chapter === c.slug),
+})).filter((c) => c.examples.length > 0);
+---
+
+<nav class="toc" id="toc" aria-label="Table of contents">
+	<h2>Contents</h2>
+	{
+		chapters.map((c) => (
+			<div>
+				{anchors ? (
+					<p class="toc-chapter">
+						<a href={`/#${c.slug}`}>{c.title}</a>
+					</p>
+				) : (
+					<p class="toc-chapter">{c.title}</p>
+				)}
+				<ul>
+					{c.examples.map((e) => (
+						<li>
+							<a href={`/${e.slug}/`} class={e.slug === current ? "current" : undefined} aria-current={e.slug === current ? "page" : undefined}>
+								{e.title}
+							</a>
+						</li>
+					))}
+				</ul>
+			</div>
+		))
+	}
+</nav>

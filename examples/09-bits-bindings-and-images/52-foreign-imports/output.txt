@@ -1,0 +1,6 @@
+strlen of 'hellope': 7
+abs(-7): 7
+isdigit('7'): true
+isdigit('x'): false
+sizeof(c.int): 4 | sizeof(c.size_t): 8
+C sees the first byte: true

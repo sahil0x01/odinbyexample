@@ -1,0 +1,4 @@
+20 chunks of 4096 bytes | retired blocks: 1
+out-of-band bytes: 102400 | out-of-band allocations: 1
+after reset: retired 0 unused 2 out-of-band 0
+reused a block for: 16 | unused now: 1

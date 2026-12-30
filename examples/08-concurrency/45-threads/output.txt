@@ -1,0 +1,5 @@
+job 1 result 499500
+job 2 result 1999000
+job 3 result 4498500
+job 4 result 7998000
+all workers finished

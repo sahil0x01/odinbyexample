@@ -1,0 +1,5 @@
+allocations: 3 | live bytes: 8256
+peak: 8256 | a[0]: 0 | len(b): 32
+after delete(a): live 256 | frees: 2
+after delete(b): live 0 | peak stays: 8256
+bad frees recorded: 1 | at line: 43

@@ -1,0 +1,64 @@
+---
+import Base from "../layouts/Base.astro";
+import { getExamples, getOdinVersion } from "../lib/examples";
+
+const odin = getOdinVersion();
+const count = getExamples().length;
+---
+
+<Base
+	title="About - Odin by Example"
+	description="What Odin by Example is, which Odin release it tracks, how to report a problem, and its license."
+	canonicalPath="/about/"
+>
+	<article class="prose">
+		<p class="eyebrow">About</p>
+		<h1>About Odin by Example</h1>
+		<p>
+			<em>Odin by Example</em> is a hands-on introduction to the <a href="https://odin-lang.org">Odin
+			programming language</a> through {count} annotated, runnable programs. Each page is one complete
+			program, its real output, a short explanation, and the one thing that usually bites people.
+			It follows the shape of Go by Example, rewritten for Odin's own idioms.
+		</p>
+
+		<h2>Which Odin release it tracks</h2>
+		<p>
+			Every example is built with <code>-vet</code> and run against a pinned Odin release: currently
+			<code>odin {odin}</code>. That exact version is written in <code>odin-version.txt</code> in the
+			repository, and the badge in each page footer comes from it. When the release changes, the verify
+			script runs over all {count} examples before the badge is updated; anything that no longer compiles
+			or prints different output fails the build.
+		</p>
+
+		<h2>How the output stays honest</h2>
+		<p>
+			No output on this site is typed by hand. <code>scripts/verify.sh</code> builds each example with
+			<code>odin build &lt;slug&gt;.odin -file -vet</code>, runs the command shown on the page, and writes
+			<code>output.txt</code> from what it printed. A run with different output fails the script. Two
+			examples (timings, a test runner) are marked <code>nondeterministic</code>: their output is
+			regenerated on each run rather than compared, and the page says so under the block.
+		</p>
+
+		<h2>How to report a problem</h2>
+		<p>
+			Open an issue at
+			<a href="https://github.com/MrSheerluck/odinbyexample/issues">github.com/MrSheerluck/odinbyexample</a>
+			or send a pull request against the example folder. The prose for an example lives in
+			<code>&lt;slug&gt;.md</code>, the program in <code>&lt;slug&gt;.odin</code>; changing either and
+			running <code>scripts/verify.sh --refresh</code> updates the output the page shows.
+		</p>
+
+		<h2>License</h2>
+		<p>
+			The site and all example code are released under the MIT license. See
+			<a href="https://github.com/MrSheerluck/odinbyexample/blob/main/LICENSE">LICENSE</a>.
+		</p>
+
+		<h2>For machines</h2>
+		<p>
+			<a href="/llms.txt">llms.txt</a> is a short index of the {count} examples;
+			<a href="/llms-full.txt">llms-full.txt</a> is the whole corpus (code, output and gotcha for every
+			example) in one plain-text document. <a href="/sitemap.xml">sitemap.xml</a> lists every page.
+		</p>
+	</article>
+</Base>

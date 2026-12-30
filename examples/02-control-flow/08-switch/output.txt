@@ -1,0 +1,7 @@
+weekend
+afternoon
+business hours
+one
+one or two
+int: 42
+built without runtime checks

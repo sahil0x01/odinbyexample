@@ -1,0 +1,3 @@
+worker started on the heap allocator: true
+worker roll: 3 | main roll with the same seed: 3
+arena bytes the worker allocated: 296

@@ -1,0 +1,42 @@
+---
+import Base from "../layouts/Base.astro";
+import { CHAPTERS, getExamples } from "../lib/examples";
+
+const examples = getExamples();
+const chapters = CHAPTERS.map((c) => ({
+	...c,
+	examples: examples.filter((e) => e.chapter === c.slug),
+})).filter((c) => c.examples.length > 0);
+---
+
+<Base
+	title="Not found - Odin by Example"
+	description="The page you were looking for is not here. Browse the full table of contents."
+	canonicalPath="/404/"
+>
+	<article class="prose">
+		<p class="eyebrow">404</p>
+		<h1>Not found</h1>
+		<p>
+			That page is not one of the examples. Every title fits on the home page: start at the
+			<a href="/">table of contents</a>, or jump straight to a chapter below.
+		</p>
+
+		{
+			chapters.map((c) => (
+				<>
+					<h2 id={c.slug}>
+						{c.number}. {c.title}
+					</h2>
+					<ul>
+						{c.examples.map((e) => (
+							<li>
+								<a href={`/${e.slug}/`}>{e.title}</a>
+							</li>
+						))}
+					</ul>
+				</>
+			))
+		}
+	</article>
+</Base>

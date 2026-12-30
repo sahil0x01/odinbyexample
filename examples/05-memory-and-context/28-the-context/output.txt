@@ -1,0 +1,4 @@
+context.allocator made this: 1
+built in the temp allocator: 42
+temp still holds the buffer: 16
+main still uses the heap: true
