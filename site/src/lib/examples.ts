@@ -183,7 +183,7 @@ export function getOdinVersion(): string {
 }
 
 export function githubSourceUrl(ex: Example): string {
-	return `https://github.com/MrSheerluck/odinbyexample/blob/main/${ex.dir}/${ex.slug}.odin`;
+	return `https://github.com/sahil0x01/odinbyexample/blob/main/${ex.dir}/${ex.slug}.odin`;
 }
 
 export function firstExample(): Example | undefined {
