@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# verify.sh — the only thing that writes output.txt.
+# verify.sh: the only thing that writes output.txt.
 #
 # For every example under examples/<chapter>/<slug>/:
 #   1. odin build <slug>.odin -file -vet     (must succeed against the pinned release)

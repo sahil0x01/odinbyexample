@@ -5,26 +5,41 @@ interface Props {
 	glossary?: string[];
 	related: string[];
 }
-const { related } = Astro.props;
+const { glossary = [], related } = Astro.props;
 const relatedExamples = related
 	.map((slug) => getExample(slug))
 	.filter((e): e is NonNullable<typeof e> => Boolean(e));
 ---
 
 {
-	relatedExamples.length > 0 && (
+	(glossary.length > 0 || relatedExamples.length > 0) && (
 		<div class="crosslinks">
-			<div class="row">
-				<span class="label">Related</span>
-				<span class="links">
-					{relatedExamples.map((e, i) => (
-						<span class="item">
-							<a href={`/${e.slug}/`}>{e.title}</a>
-							{i < relatedExamples.length - 1 ? "," : ""}
-						</span>
-					))}
-				</span>
-			</div>
+			{glossary.length > 0 && (
+				<div class="row">
+					<span class="label">Glossary</span>
+					<span class="links">
+						{glossary.map((term, i) => (
+							<span class="item">
+								<span class="term">{term}</span>
+								{i < glossary.length - 1 ? "," : ""}
+							</span>
+						))}
+					</span>
+				</div>
+			)}
+			{relatedExamples.length > 0 && (
+				<div class="row">
+					<span class="label">Related</span>
+					<span class="links">
+						{relatedExamples.map((e, i) => (
+							<span class="item">
+								<a href={`/${e.slug}/`}>{e.title}</a>
+								{i < relatedExamples.length - 1 ? "," : ""}
+							</span>
+						))}
+					</span>
+				</div>
+			)}
 		</div>
 	)
 }

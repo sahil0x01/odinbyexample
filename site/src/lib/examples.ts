@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -38,10 +39,41 @@ export interface Example {
 	code: string;
 	output: string;
 	dir: string;
+	published: string;
+	updated: string;
 }
 
 const ROOT = path.resolve(process.cwd(), "..");
 const EXAMPLES_DIR = path.join(ROOT, "examples");
+
+/** Latest and earliest commit dates per file under examples/, from git history. */
+function gitDates(): Map<string, { published: string; updated: string }> {
+	const dates = new Map<string, { published: string; updated: string }>();
+	try {
+		const log = execFileSync(
+			"git",
+			["log", "--format=%cI", "--name-only", "--", "examples"],
+			{ cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 16 * 1024 * 1024 },
+		);
+		let current = "";
+		for (const line of log.split(/\r?\n/)) {
+			const t = line.trim();
+			if (!t) continue;
+			if (/^\d{4}-\d{2}-\d{2}T/.test(t)) {
+				current = t.slice(0, 10);
+				continue;
+			}
+			if (!current || !t.startsWith("examples/")) continue;
+			const seen = dates.get(t);
+			// git log is newest first: the first hit is the latest, every next hit is the earliest.
+			if (!seen) dates.set(t, { published: current, updated: current });
+			else seen.published = current;
+		}
+	} catch {
+		// no git or shallow history: fall back to file mtimes below
+	}
+	return dates;
+}
 
 function unquote(value: string): string {
 	const t = value.trim();
@@ -105,6 +137,7 @@ function splitBody(body: string): { lead: string; explanation: string } {
 function readExamples(): Example[] {
 	const out: Example[] = [];
 	if (!fs.existsSync(EXAMPLES_DIR)) return out;
+	const git = gitDates();
 	for (const chapterDir of fs.readdirSync(EXAMPLES_DIR)) {
 		const chapterPath = path.join(EXAMPLES_DIR, chapterDir);
 		if (!fs.statSync(chapterPath).isDirectory()) continue;
@@ -120,6 +153,10 @@ function readExamples(): Example[] {
 			const raw = fs.readFileSync(mdPath, "utf8");
 			const { fm, body } = parseFrontmatter(raw);
 			const { lead, explanation } = splitBody(body);
+			const relMd = path.relative(ROOT, mdPath).split(path.sep).join("/");
+			const relCode = path.relative(ROOT, codePath).split(path.sep).join("/");
+			const dates = git.get(relCode) ?? git.get(relMd);
+			const fallback = fs.statSync(mdPath).mtime.toISOString().slice(0, 10);
 
 			out.push({
 				slug,
@@ -139,6 +176,8 @@ function readExamples(): Example[] {
 				code: fs.readFileSync(codePath, "utf8").trimEnd(),
 				output: fs.existsSync(outputPath) ? fs.readFileSync(outputPath, "utf8").trimEnd() : "",
 				dir: path.relative(ROOT, dirPath).split(path.sep).join("/"),
+				published: dates?.published ?? fallback,
+				updated: dates?.updated ?? fallback,
 			});
 		}
 	}

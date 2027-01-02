@@ -15,7 +15,7 @@ const numbered = new Map(examples.map((e, i) => [e.slug, i + 1]));
 const itemList = {
 	"@context": "https://schema.org",
 	"@type": "ItemList",
-	name: "Odin by Example — all examples",
+	name: "Odin by Example: all examples",
 	numberOfItems: examples.length,
 	itemListElement: examples.map((e, i) => ({
 		"@type": "ListItem",
@@ -24,20 +24,10 @@ const itemList = {
 		url: `https://odinbyexample.com/${e.slug}/`,
 	})),
 };
-const website = {
-	"@context": "https://schema.org",
-	"@type": "WebSite",
-	name: "Odin by Example",
-	alternateName: "odinbyexample.com",
-	url: "https://odinbyexample.com/",
-	description:
-		"A hands-on introduction to the Odin programming language through annotated, runnable example programs.",
-};
 ---
 
-<Base title="Odin by Example" canonicalPath="/">
+<Base title="Odin by Example: Learn the Odin language by example" canonicalPath="/">
 	<script slot="head" type="application/ld+json" set:html={JSON.stringify(itemList)} />
-	<script slot="head" type="application/ld+json" set:html={JSON.stringify(website)} />
 
 	<section class="hero">
 		<h1>Odin by Example</h1>

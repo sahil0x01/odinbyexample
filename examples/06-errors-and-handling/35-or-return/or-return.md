@@ -19,4 +19,4 @@ Odin has no exceptions. A procedure that can fail returns its result with a trai
 
 The last result of the outer procedure has to be the same kind of failure signal, which is what makes `or_return` composable: a procedure returning `(int, bool)` can use `or_return` on any other `(T, bool)` call, and one returning `(T, My_Error)` on any `(T, My_Error)` call. `first_positive` and `double_first` show the explicit error: an enum of failure reasons, zero value meaning success by convention (here `Empty` is not zero, so `double_first` propagates it). `or_return` works equally for custom error enums and unions.
 
-Reach for `or_return` when the caller would do the same thing on failure — propagate it. When the caller can recover (use a default, try another source), the next example's `or_else` or an explicit `if` is clearer.
+Reach for `or_return` when the caller would do the same thing on failure: propagate it. When the caller can recover (use a default, try another source), the next example's `or_else` or an explicit `if` is clearer.

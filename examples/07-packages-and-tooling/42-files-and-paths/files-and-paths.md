@@ -4,7 +4,7 @@ slug: files-and-paths
 chapter: packages-and-tooling
 order: 4
 run: odin run files-and-paths.odin -file
-gotcha: "`core:os` file procedures that allocate take an allocator and return the bytes for you to `delete` — there is no hidden buffer — and `filepath.abs` needs the path to exist and follows symlinks, so it returns `Not_Exist` for a path that has not been created yet."
+gotcha: "`core:os` file procedures that allocate take an allocator and return the bytes for you to `delete` (there is no hidden buffer), and `filepath.abs` needs the path to exist and follows symlinks, so it returns `Not_Exist` for a path that has not been created yet."
 glossary: [file-io, filepath]
 related: [the-context, or-return]
 odin: dev-2026-12

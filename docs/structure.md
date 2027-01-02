@@ -1,4 +1,4 @@
-# odinbyexample.com — Site and Content Structure
+# odinbyexample.com: Site and Content Structure
 
 > A hands-on introduction to Odin through annotated, runnable example programs. Reference, not a blog: each page is one complete program, its real output, a short explanation, and the one thing that bites people. Static site, file-driven, pinned to one Odin release.
 
@@ -32,15 +32,15 @@ Below 900 px the table of contents collapses into a menu button; the example its
 
 Every example page has exactly these parts, in this order.
 
-1. **Breadcrumb** — `Home › Chapter › Title`.
-2. **Title** — the concept, as a noun phrase: "Defer", "Fixed arenas", "`#soa` arrays". Not sentences.
-3. **Lead** — two to four sentences: what this program shows and why you care. Written for someone who can program but has not used this in Odin.
-4. **Run line** — the exact command: `$ odin run fixed-arena.odin -file`. When `odin build` or a flag matters, show that too.
-5. **Code** — the complete program, syntax highlighted, with a copy button and a download link. No fragments, no "…" elisions, no omitted imports.
-6. **Output** — the program's exact stdout from a real run, in a read-only block. If output order varies (threads), say so above the block.
-7. **Explanation** — one to three short paragraphs *after* the code. Refer to code by the names of things (`the `defer` in `main``), never by line number. This is where the practical-intermediate depth lives: the mechanism, the trade-off, and when to reach for it.
-8. **Gotcha** — a single highlighted line. Mandatory. One sentence naming the thing that surprises people about this feature in the current release.
-9. **Cross-links** — "Glossary on sahil.fyi" (one or two terms) and "Related examples" (two or three).
+1. **Breadcrumb**: `Home › Chapter › Title`.
+2. **Title**: the concept, as a noun phrase: "Defer", "Fixed arenas", "`#soa` arrays". Not sentences.
+3. **Lead**: two to four sentences: what this program shows and why you care. Written for someone who can program but has not used this in Odin.
+4. **Run line**: the exact command: `$ odin run fixed-arena.odin -file`. When `odin build` or a flag matters, show that too.
+5. **Code**: the complete program, syntax highlighted, with a copy button and a download link. No fragments, no "…" elisions, no omitted imports.
+6. **Output**: the program's exact stdout from a real run, in a read-only block. If output order varies (threads), say so above the block.
+7. **Explanation**: one to three short paragraphs *after* the code. Refer to code by the names of things (`the `defer` in `main``), never by line number. This is where the practical-intermediate depth lives: the mechanism, the trade-off, and when to reach for it.
+8. **Gotcha**: a single highlighted line. Mandatory. One sentence naming the thing that surprises people about this feature in the current release.
+9. **Cross-links**: "Glossary on sahil.fyi" (one or two terms) and "Related examples" (two or three).
 10. **Previous · Next.**
 
 Page `<title>`: `Title - Odin by Example`. Meta description: the lead. Structured data: `TechArticle` per example, `ItemList` on the home page.
@@ -101,7 +101,7 @@ These are the editorial plan's rules applied to a reference site.
 
 Nine chapters, 55 examples. Order within a chapter is dependency order: each example uses only what earlier examples introduced.
 
-### Chapter 1 — Getting started (6)
+### Chapter 1: Getting started (6)
 | # | Slug | Title | Teaches |
 | :- | :- | :- | :- |
 | 1 | `hello-world` | Hello world | `package main`, `core:fmt`, `odin run -file`, `odin build -out:` |
@@ -111,7 +111,7 @@ Nine chapters, 55 examples. Order within a chapter is dependency order: each exa
 | 5 | `procedures` | Procedures | named results, bare `return`, `#caller_location`, `do` |
 | 6 | `multiple-return-values` | Multiple return values | `(T, bool)`, bare `return` of named results, destructuring in `if` |
 
-### Chapter 2 — Control flow (5)
+### Chapter 2: Control flow (5)
 | # | Slug | Title | Teaches |
 | :- | :- | :- | :- |
 | 7 | `if-else` | If else | `if x := f(); cond` initializers, `else if` |
@@ -120,7 +120,7 @@ Nine chapters, 55 examples. Order within a chapter is dependency order: each exa
 | 10 | `range-iteration` | Range iteration | `for v, i in`, `for &v in` (mutation), iterating `#soa` arrays |
 | 11 | `defer` | Defer | reverse order at scope exit, `defer delete(x)`, defers inside loops |
 
-### Chapter 3 — Basic types (8)
+### Chapter 3: Basic types (8)
 | # | Slug | Title | Teaches |
 | :- | :- | :- | :- |
 | 12 | `integers-and-floats` | Integers and floats | widths, wrapping, `min`/`max`/`clamp`, conversion rules, f32 vs f64 |
@@ -132,7 +132,7 @@ Nine chapters, 55 examples. Order within a chapter is dependency order: each exa
 | 18 | `maps` | Maps | `make(map)`, lookup with `or_else`, `in`, `delete_key`, missing map literals by default |
 | 19 | `enumerations` | Enumerations | `enum`, zero value, `.{}` inference, iterating with `range` |
 
-### Chapter 4 — Composite types (8)
+### Chapter 4: Composite types (8)
 | # | Slug | Title | Teaches |
 | :- | :- | :- | :- |
 | 20 | `structs` | Structs | named-field literals, positional literals, `#packed`, `#no_nil` |
@@ -144,7 +144,7 @@ Nine chapters, 55 examples. Order within a chapter is dependency order: each exa
 | 26 | `procedure-values` | Procedures as values | `#type proc`, calling through a value, no closures over locals |
 | 27 | `parametric-polymorphism` | Parametric polymorphism | `$T`, `typeid`, `where` constraints, `$N` in types |
 
-### Chapter 5 — Memory and context (7)
+### Chapter 5: Memory and context (7)
 | # | Slug | Title | Teaches |
 | :- | :- | :- | :- |
 | 28 | `the-context` | The context | `context.allocator`, `context.temp_allocator`, swapping allocators for a scope |
@@ -155,7 +155,7 @@ Nine chapters, 55 examples. Order within a chapter is dependency order: each exa
 | 33 | `soa-arrays` | `#soa arrays` | `#soa[dynamic]T` vs `#soa[]T`, `append_soa`, `for v, i in`, `delete_soa` |
 | 34 | `simd-vectors` | `#simd vectors` | `core:simd`: `extract`, `to_array`, `reduce_*`, `lanes_lt`, `select`, lane count by target |
 
-### Chapter 6 — Errors and handling (4)
+### Chapter 6: Errors and handling (4)
 | # | Slug | Title | Teaches |
 | :- | :- | :- | :- |
 | 35 | `or-return` | or_return | unwinding on the trailing `ok` or error, requirements on named results |
@@ -163,7 +163,7 @@ Nine chapters, 55 examples. Order within a chapter is dependency order: each exa
 | 37 | `assertions-and-panics` | Assertions and panics | `assert`, `assert_cond`, `unreachable`, `panic`, `#no_instrumentation` |
 | 38 | `optional-allocator-errors` | Optional allocator errors | `#optional_allocator_error`, `#require_results`, `or_return` with `Allocator_Error` |
 
-### Chapter 7 — Packages and tooling (6)
+### Chapter 7: Packages and tooling (6)
 | # | Slug | Title | Teaches |
 | :- | :- | :- | :- |
 | 39 | `packages-and-imports` | Packages and imports | `package`, `import`, named imports, `@import` in one file |
@@ -173,7 +173,7 @@ Nine chapters, 55 examples. Order within a chapter is dependency order: each exa
 | 43 | `containers` | Containers | `core:container`: list, ring, hash map, priority queue, pool |
 | 44 | `testing` | Testing | `@(test)`, `odin test`, `core:testing`, `track` |
 
-### Chapter 8 — Concurrency (5)
+### Chapter 8: Concurrency (5)
 | # | Slug | Title | Teaches |
 | :- | :- | :- | :- |
 | 45 | `threads` | Threads | `thread.create_and_start_with_data`, `join`, thread procs take `rawptr` |
@@ -182,7 +182,7 @@ Nine chapters, 55 examples. Order within a chapter is dependency order: each exa
 | 48 | `channels` | Channels | `core:sync/chan`: send, receive, select, closing |
 | 49 | `per-thread-context` | Per-thread context | each thread has its own `context`; seeding a worker's RNG; passing allocators down |
 
-### Chapter 9 — Bits, bindings, and images (6)
+### Chapter 9: Bits, bindings, and images (6)
 | # | Slug | Title | Teaches |
 | :- | :- | :- | :- |
 | 50 | `bit-manipulation` | Bit manipulation | `core:bits` rotates/counting, masks, `core:endian`, `transmute` |

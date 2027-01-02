@@ -4,7 +4,7 @@ slug: dynamic-arena
 chapter: memory-and-context
 order: 3
 run: odin run dynamic-arena.odin -file
-gotcha: "`mem.Dynamic_Arena` must be initialised with `mem.dynamic_arena_init` before its first allocation (the allocator panics with 'You must call dynamic_arena_init on a Dynamic Arena before using it'), and `mem.dynamic_arena_destroy` is the only call that frees the blocks — `dynamic_arena_reset` keeps them for reuse."
+gotcha: "`mem.Dynamic_Arena` must be initialised with `mem.dynamic_arena_init` before its first allocation (the allocator panics with 'You must call dynamic_arena_init on a Dynamic Arena before using it'), and `mem.dynamic_arena_destroy` is the only call that frees the blocks; `dynamic_arena_reset` keeps them for reuse."
 glossary: [arena, allocator]
 related: [fixed-arena, the-context]
 odin: dev-2026-12

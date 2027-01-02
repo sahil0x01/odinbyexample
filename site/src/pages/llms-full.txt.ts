@@ -6,7 +6,7 @@ const ORIGIN = "https://odinbyexample.com";
 export const GET: APIRoute = () => {
 	const examples = getExamples();
 	const out: string[] = [
-		"# Odin by Example — full corpus",
+		"# Odin by Example: full corpus",
 		"",
 		`Pinned Odin release: ${getOdinVersion()}`,
 		`Examples: ${examples.length}`,

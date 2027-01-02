@@ -1,4 +1,4 @@
-/* Odin by Example — editorial theme: neutral dark, Catppuccin Latte light. */
+/* Odin by Example: editorial theme, neutral dark, Catppuccin Latte light. */
 
 :root {
 	color-scheme: light dark;
@@ -171,7 +171,7 @@ code, pre, kbd, samp {
 	padding-right: 6px;
 	scrollbar-width: thin;
 }
-.toc h2 {
+.toc-heading {
 	font-size: 0.75rem;
 	font-family: var(--font-mono);
 	font-weight: 500;
@@ -319,9 +319,20 @@ code, pre, kbd, samp {
 	color: var(--color-muted);
 	margin: 0 0 14px;
 }
+.breadcrumb ol {
+	display: flex;
+	flex-wrap: wrap;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.breadcrumb li + li::before {
+	content: "/";
+	margin: 0 7px;
+	color: var(--color-border-strong);
+}
 .breadcrumb a { color: var(--color-muted); text-decoration: none; }
 .breadcrumb a:hover { color: var(--color-text); text-decoration: underline; }
-.breadcrumb .sep { margin: 0 7px; color: var(--color-border-strong); }
 
 .example h1 {
 	font-size: clamp(1.9rem, 1.5rem + 1.4vw, 2.5rem);
@@ -384,7 +395,16 @@ code, pre, kbd, samp {
 	color: var(--color-muted);
 	background: color-mix(in srgb, var(--color-fill) 60%, transparent);
 }
-.block-head .name { color: var(--color-text-secondary); }
+.block-head .name {
+	margin: 0;
+	font: inherit;
+	font-weight: 500;
+	color: var(--color-text-secondary);
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+}
+.block-head .name .file { color: var(--color-muted); font-weight: 400; }
 .block-head .actions {
 	margin-left: auto;
 	display: flex;
@@ -429,6 +449,16 @@ pre.output.empty::after { content: "(no output)"; color: var(--color-muted); }
 .m  { color: light-dark(#fe640b, #8ab4ff); } /* Latte Peach */
 .s  { color: light-dark(#40a02b, #7ee2b8); } /* Latte Green */
 
+.section-heading {
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--color-muted);
+	margin: 28px 0 10px;
+}
+
 .explanation p { margin: 0 0 14px; }
 
 .gotcha {
@@ -442,6 +472,7 @@ pre.output.empty::after { content: "(no output)"; color: var(--color-muted); }
 	border-bottom: 1px solid var(--color-border);
 }
 .gotcha .label {
+	margin: 0;
 	display: inline-flex;
 	align-items: center;
 	gap: 7px;
@@ -470,6 +501,8 @@ pre.output.empty::after { content: "(no output)"; color: var(--color-muted); }
 	color: var(--color-text-secondary);
 }
 .crosslinks .row { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+.crosslinks .row + .row { margin-top: 6px; }
+.crosslinks .term { color: var(--color-text); }
 .crosslinks .label {
 	display: inline-flex;
 	align-items: center;

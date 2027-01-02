@@ -10,7 +10,7 @@ related: [tracking-allocator, the-context]
 odin: dev-2026-12
 ---
 
-Every allocator you have used so far — the heap, the arena, the tracking allocator — is a `runtime.Allocator`: a data pointer plus a procedure with the `runtime.Allocator_Proc` signature. Writing one yourself takes a switch over `Allocator_Mode` and is the best way to see what `make`, `append` and `free` actually ask for. This program implements a bump allocator over a fixed buffer.
+Every allocator you have used so far (the heap, the arena, the tracking allocator) is a `runtime.Allocator`: a data pointer plus a procedure with the `runtime.Allocator_Proc` signature. Writing one yourself takes a switch over `Allocator_Mode` and is the best way to see what `make`, `append` and `free` actually ask for. This program implements a bump allocator over a fixed buffer.
 
 <!-- code: custom-allocator.odin -->
 <!-- output: output.txt -->

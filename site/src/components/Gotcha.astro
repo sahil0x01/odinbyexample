@@ -7,7 +7,7 @@ interface Props {
 const { text } = Astro.props;
 ---
 
-<aside class="gotcha" aria-label="Gotcha">
-	<span class="label">Gotcha</span>
+<aside class="gotcha">
+	<h2 class="label">Gotcha</h2>
 	<p set:html={inlineMarkdown(text)} />
 </aside>

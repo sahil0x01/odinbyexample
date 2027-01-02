@@ -10,7 +10,7 @@ const { output, run, nondeterministic = false, display = false } = Astro.props;
 
 <div class="block" data-output-block>
 	<div class="block-head">
-		<span class="name">Output</span>
+		<h2 class="name">Output</h2>
 	</div>
 	<pre class:list={["output", output.length === 0 && "empty"]}>{output}</pre>
 </div>

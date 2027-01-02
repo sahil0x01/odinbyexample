@@ -4,6 +4,32 @@ import { getExamples, getOdinVersion } from "../lib/examples";
 
 const odin = getOdinVersion();
 const count = getExamples().length;
+
+const aboutPage = {
+	"@context": "https://schema.org",
+	"@type": "AboutPage",
+	"@id": "https://odinbyexample.com/about/#page",
+	name: "About - Odin by Example",
+	url: "https://odinbyexample.com/about/",
+	description:
+		"What Odin by Example is, which Odin release it tracks, how to report a problem, and its license.",
+	inLanguage: "en",
+	isPartOf: { "@id": "https://odinbyexample.com/#website" },
+	mainEntity: {
+		"@type": "Organization",
+		"@id": "https://odinbyexample.com/#organization",
+		name: "Odin by Example",
+		url: "https://odinbyexample.com/",
+		logo: { "@type": "ImageObject", url: "https://odinbyexample.com/icon-512.png", width: 512, height: 512 },
+		sameAs: ["https://github.com/sahil0x01/odinbyexample"],
+		founder: {
+			"@type": "Person",
+			"@id": "https://odinbyexample.com/#author",
+			name: "sahil0x01",
+			url: "https://github.com/sahil0x01",
+		},
+	},
+};
 ---
 
 <Base
@@ -11,6 +37,7 @@ const count = getExamples().length;
 	description="What Odin by Example is, which Odin release it tracks, how to report a problem, and its license."
 	canonicalPath="/about/"
 >
+	<script slot="head" type="application/ld+json" set:html={JSON.stringify(aboutPage)} />
 	<article class="prose">
 		<p class="eyebrow">About</p>
 		<h1>About Odin by Example</h1>
@@ -58,7 +85,8 @@ const count = getExamples().length;
 		<p>
 			<a href="/llms.txt">llms.txt</a> is a short index of the {count} examples;
 			<a href="/llms-full.txt">llms-full.txt</a> is the whole corpus (code, output and gotcha for every
-			example) in one plain-text document. <a href="/sitemap.xml">sitemap.xml</a> lists every page.
+			example) in one plain-text document. <a href="/sitemap.xml">sitemap.xml</a> lists every page and
+			<a href="/feed.xml">feed.xml</a> carries every example as RSS.
 		</p>
 	</article>
 </Base>

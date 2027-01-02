@@ -1,7 +1,7 @@
 # Odin by Example
 
 Hands-on introduction to the [Odin programming language](https://odin-lang.org)
-through annotated, runnable example programs — 55 complete programs across nine
+through annotated, runnable example programs: 55 complete programs across nine
 chapters, each with its real output, a short explanation, and the one gotcha
 that usually bites people.
 
@@ -15,7 +15,7 @@ Every example is a folder with three files:
 examples/<chapter>/<nn-slug>/
   <slug>.odin     the complete program, exactly what the page shows
   <slug>.md       the prose: front matter + lead + explanation
-  output.txt      generated stdout — never typed by hand
+  output.txt      generated stdout, never typed by hand
 ```
 
 The `.md` body has a lead paragraph, the markers `<!-- code: ... -->` and

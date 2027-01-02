@@ -15,7 +15,7 @@ Odin calls C directly through `foreign` declarations. `foreign import name "syst
 <!-- code: foreign-imports.odin -->
 <!-- output: output.txt -->
 
-`foreign import extra "system:c"` names the platform's C runtime: `libSystem` on macOS and `libc` on Linux — `"system:"` lets the linker find it where the toolchain keeps it. A path to a `.a` archive or a bare library name works the same way. The `foreign extra { ... }` block makes every declaration inside it belong to that library. The default calling convention is C's.
+`foreign import extra "system:c"` names the platform's C runtime: `libSystem` on macOS and `libc` on Linux: `"system:"` lets the linker find it where the toolchain keeps it. A path to a `.a` archive or a bare library name works the same way. The `foreign extra { ... }` block makes every declaration inside it belong to that library. The default calling convention is C's.
 
 `@(link_name = "isdigit") c_isdigit :: proc(ch: c.int) -> c.int ---` declares a procedure with no Odin body. The `link_name` attribute is optional; it lets the Odin name differ from the C symbol and is how you avoid the redeclaration error you would get by declaring `strlen` again while `core:c/libc` already has it. The types come from `core:c`, where `c.int` is C's 32-bit `int` on every target and `c.size_t` matches the platform's size type.
 

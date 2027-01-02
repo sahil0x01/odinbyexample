@@ -10,7 +10,7 @@ related: [pointers, bit-manipulation]
 odin: dev-2026-12
 ---
 
-The built-in `copy`, `append` and `delete` cover typed slices and dynamic arrays. When what you hold is a raw pointer and a length — from a foreign function, a buffer, or an allocator — `core:mem` has the untyped versions: copy, zero, and the procedures that build slices and walk pointers without pointer arithmetic.
+The built-in `copy`, `append` and `delete` cover typed slices and dynamic arrays. When what you hold is a raw pointer and a length (from a foreign function, a buffer, or an allocator), `core:mem` has the untyped versions: copy, zero, and the procedures that build slices and walk pointers without pointer arithmetic.
 
 <!-- code: memory-operations.odin -->
 <!-- output: output.txt -->
